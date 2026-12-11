@@ -18,7 +18,7 @@
   now opt-in (`LIVEMCQ_DEVTOOLS=1`), deep links forwarded to default handler.
 - [x] Launcher template + `install.sh`; unit tests + GitHub Actions (apt cache,
   `paths-ignore` for docs).
-- [x] Committed + pushed to `origin/main` (`5cfcbc2`).
+- [x] Committed + pushed to `origin/main` (`ca84b51`); CI green.
 - [ ] Manual test: Google/Facebook OAuth + Turnstile + downloads (login still
   unverified: cookie DB has no `sessionid` yet).
 
