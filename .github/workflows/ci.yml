@@ -19,11 +19,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cache apt packages
-        uses: awalsh128/cache-apt-pkgs-action@v1
+      - name: Cache apt archives
+        uses: actions/cache@v4
         with:
-          packages: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb dbus-x11
-          version: 1.1
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-${{ hashFiles('.github/workflows/ci.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-apt-
+
+      - name: Install GTK/WebKit runtime
+        run: |
+          for attempt in 1 2 3; do
+            sudo apt-get update
+            if sudo apt-get install -y --no-install-recommends \
+                python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+                xvfb dbus; then
+              break
+            fi
+            echo "apt attempt $attempt failed; retrying"
+            sleep 5
+          done
+          /usr/bin/python3 -c "import gi; gi.require_version('Gtk','3.0'); gi.require_version('WebKit2','4.1'); from gi.repository import Gtk, WebKit2; print('gi ok')"
 
       - name: Unit tests (GTK-free core)
         run: /usr/bin/python3 -m unittest discover -s tests -v
