@@ -1,13 +1,11 @@
-import importlib.util
 import os
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-spec = importlib.util.spec_from_file_location(
-    "livemcq", os.path.join(ROOT, "livemcq.py")
-)
-livemcq = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(livemcq)
+sys.path.insert(0, ROOT)
+
+import livemcq_core as livemcq  # noqa: E402  (GTK-free core)
 
 
 class AllowListTests(unittest.TestCase):

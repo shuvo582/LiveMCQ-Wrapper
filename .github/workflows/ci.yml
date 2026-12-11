@@ -22,19 +22,22 @@ jobs:
       - name: Cache apt packages
         uses: awalsh128/cache-apt-pkgs-action@v1
         with:
-          packages: python3-gi gir1.2-webkit2-4.1 xvfb
-          version: 1.0
+          packages: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb dbus-x11
+          version: 1.1
 
-      - name: Unit tests
-        run: python3 -m unittest discover -s tests -v
+      - name: Unit tests (GTK-free core)
+        run: /usr/bin/python3 -m unittest discover -s tests -v
 
       - name: GUI smoke test
         env:
+          RUN_GUI_TESTS: "1"
           LIVEMCQ_URL: about:blank
           WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: "1"
         run: |
+          /usr/bin/python3 -m unittest discover -s tests -v
           set +e
-          timeout --kill-after=5 8 dbus-run-session -- xvfb-run -a python3 livemcq.py
+          timeout --kill-after=5 8 dbus-run-session -- \
+            xvfb-run -a /usr/bin/python3 livemcq.py
           code=$?
           echo "exit=$code"
           test "$code" -eq 124

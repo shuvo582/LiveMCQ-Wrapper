@@ -18,6 +18,7 @@
   now opt-in (`LIVEMCQ_DEVTOOLS=1`), deep links forwarded to default handler.
 - [x] Launcher template + `install.sh`; unit tests + GitHub Actions (apt cache,
   `paths-ignore` for docs).
+- [x] Committed + pushed to `origin/main` (`5cfcbc2`).
 - [ ] Manual test: Google/Facebook OAuth + Turnstile + downloads (login still
   unverified: cookie DB has no `sessionid` yet).
 
@@ -36,8 +37,10 @@
 - `AGENTS.md` : AI agent rules + environment paths.
 - `README.md` : User-facing instructions.
 - `livemcq.py` : Main GTK/WebKit wrapper.
+- `livemcq_core.py` : GTK-free URL allow-list (imported by wrapper + tests).
 - `install.sh` + `livemcq-native.desktop.in` : launcher generator.
-- `tests/test_livemcq.py` : allow-list unit tests.
+- `tests/test_livemcq.py` : allow-list unit tests (no GTK).
+- `tests/test_wrapper.py` : wrapper import test (skipped unless `RUN_GUI_TESTS=1`).
 - `.github/workflows/ci.yml` : tests + Xvfb smoke (cached apt packages).
 - `NOTES.md` : This map.
 
