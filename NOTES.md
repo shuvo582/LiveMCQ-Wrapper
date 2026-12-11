@@ -19,8 +19,11 @@
 - [x] Launcher template + `install.sh`; unit tests + GitHub Actions (apt cache,
   `paths-ignore` for docs).
 - [x] Committed + pushed to `origin/main` (`ca84b51`); CI green.
-- [ ] Manual test: Google/Facebook OAuth + Turnstile + downloads (login still
-  unverified: cookie DB has no `sessionid` yet).
+- [x] Phone OTP sign-in works in-wrapper (Firebase); session persists across
+  restart (`sessionid` to 2036, `csrftoken`, localStorage `livemcq_session`).
+- [x] Duplicate `livemcq_device_id` cookie removed (2 -> 1).
+- [ ] Google OAuth fails in embedded WebKit (site-side); use phone OTP.
+- [ ] Download + external-link test.
 
 ## Findings (installed app)
 - Tauri 2.11.6 / WRY on WebKitGTK; package `live-mcq`, binary `/usr/bin/app`.

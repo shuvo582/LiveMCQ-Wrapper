@@ -44,6 +44,9 @@ LiveMCQ cookies are stored. Restart the wrapper afterwards.
 an accessible Chrome keyring.
 
 ## Features
+- Phone-number OTP sign-in (Firebase + reCAPTCHA) inside the app.
+- Stays signed in across restarts: SQLite cookie store + persistent local
+  storage (`sessionid`, `livemcq_session`).
 - Google/Facebook/Cloudflare login popups open in-app (child windows).
 - External links open in the system browser; `livemcq://` links go to the
   default handler (official app).
