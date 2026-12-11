@@ -39,6 +39,10 @@
 - `livemcq.py` : Main GTK/WebKit wrapper.
 - `livemcq_core.py` : GTK-free URL allow-list (imported by wrapper + tests).
 - `install.sh` + `livemcq-native.desktop.in` : launcher generator.
+- `tools/import_cookies_manual.py` : hidden-prompt Cookie-header import
+  (recommended; no values logged).
+- `tools/import_chrome_cookies.py/.sh` : best-effort CDP import (needs keyring;
+  Chrome forbids debugging on its default data dir).
 - `tests/test_livemcq.py` : allow-list unit tests (no GTK).
 - `tests/test_wrapper.py` : wrapper import test (skipped unless `RUN_GUI_TESTS=1`).
 - `.github/workflows/ci.yml` : tests + Xvfb smoke (cached apt packages).
@@ -71,6 +75,9 @@
 - Cookie file is `~/.local/share/livemcq-lite/cookies.sqlite` (moz_cookies schema).
 - `LIVEMCQ_URL` overrides the start URL (CI uses `about:blank`);
   `LIVEMCQ_DEVTOOLS=1` enables F12.
+- Chrome remote debugging on its default profile is refused; a copied profile
+  lost cookies because the keyring/key was unavailable. Use the manual
+  Cookie-header import instead (documented in README).
 
 ## Next Steps (TODO)
 1. Manual run: `python3 livemcq.py`, sign in (Google/Facebook + Turnstile),

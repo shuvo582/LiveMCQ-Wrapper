@@ -32,6 +32,17 @@ Installs `livemcq-native.desktop` (name **LiveMCQ Native**) for this checkout.
 python3 -m unittest discover -s tests -v
 ```
 
+## Import an existing Chrome session (optional)
+Sign in at `https://app.livemcq.com/app` in Chrome, then copy the request
+`cookie:` header (F12 → Network → reload → main request → Headers) and run:
+```bash
+/usr/bin/python3 tools/import_cookies_manual.py
+```
+The header is read hidden, the wrapper's cookie DB is backed up, and only
+LiveMCQ cookies are stored. Restart the wrapper afterwards.
+`tools/import_chrome_cookies.py` is a best-effort CDP alternative that needs
+an accessible Chrome keyring.
+
 ## Features
 - Google/Facebook/Cloudflare login popups open in-app (child windows).
 - External links open in the system browser; `livemcq://` links go to the
