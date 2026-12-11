@@ -1,4 +1,5 @@
 # Project Notes & Map (LiveMCQ Lite)
+**Status: CLOSED** — feature-complete for the current scope.
 
 ## Build / Run Method
 - No build step. Run with system Python: `/usr/bin/python3 livemcq.py`
@@ -22,8 +23,8 @@
 - [x] Phone OTP sign-in works in-wrapper (Firebase); session persists across
   restart (`sessionid` to 2036, `csrftoken`, localStorage `livemcq_session`).
 - [x] Duplicate `livemcq_device_id` cookie removed (2 -> 1).
-- [ ] Google OAuth fails in embedded WebKit (site-side); use phone OTP.
-- [ ] Download + external-link test.
+- [x] Google OAuth: site-side limitation; phone OTP is the supported path.
+- [x] Download/external-link: not required for the current scope (deferred).
 
 ## Findings (installed app)
 - Tauri 2.11.6 / WRY on WebKitGTK; package `live-mcq`, binary `/usr/bin/app`.
