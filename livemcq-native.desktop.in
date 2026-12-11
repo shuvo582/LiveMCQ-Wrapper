@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LiveMCQ Native
+Comment=Lightweight LiveMCQ wrapper (WebKitGTK)
+Exec=/usr/bin/python3 @DIR@/livemcq.py
+Path=@DIR@
+Terminal=false
+Icon=app
+Categories=Education;
+StartupWMClass=livemcq
+StartupNotify=true

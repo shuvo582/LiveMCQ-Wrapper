@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache apt packages
+        uses: awalsh128/cache-apt-pkgs-action@v1
+        with:
+          packages: python3-gi gir1.2-webkit2-4.1 xvfb
+          version: 1.0
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: GUI smoke test
+        env:
+          LIVEMCQ_URL: about:blank
+          WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: "1"
+        run: |
+          set +e
+          timeout --kill-after=5 8 dbus-run-session -- xvfb-run -a python3 livemcq.py
+          code=$?
+          echo "exit=$code"
+          test "$code" -eq 124
